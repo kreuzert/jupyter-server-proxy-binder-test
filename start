@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+JUPYTER_PREFIX="${CONDA_PREFIX:-/srv/conda/envs/notebook}"
+
+# Jupyter Server configuration
+CONFIG_DIR="${JUPYTER_PREFIX}/etc/jupyter"
+mkdir -p "${CONFIG_DIR}"
+cp /home/jovyan/jupyter_server_config.py "${CONFIG_DIR}/jupyter_server_config.py"
+
+# Jupyter App Launcher configuration
+DATA_DIR="${JUPYTER_PREFIX}/share/jupyter"
+APP_LAUNCHER_DIR="${DATA_DIR}/jupyter_app_launcher"
+
+mkdir -p "${APP_LAUNCHER_DIR}"
+cp /home/jovyan/app-launcher.yaml \
+   "${APP_LAUNCHER_DIR}/jp_app_launcher.yaml"

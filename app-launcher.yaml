@@ -1,0 +1,5 @@
+- title: Neural Event Tagger
+  description: Open the Neural Event Tagger web application
+  source: ./proxy/neural-event-tagger.monapipe.cluster.svc.local:80/
+  type: url
+  catalog: Applications
