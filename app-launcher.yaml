@@ -1,5 +1,13 @@
 - title: Neural Event Tagger
   description: Open the Neural Event Tagger web application
-  source: ./proxy/neural-event-tagger.monapipe.cluster.svc.local:80/
   type: url
+  source: "${JUPYTERHUB_SERVICE_PREFIX}proxy/neural-event-tagger.monapipe.cluster.svc.local:80/"
   catalog: Applications
+  args:
+    createNewWindow: true
+    sandbox:
+      - allow-same-origin
+      - allow-scripts
+      - allow-downloads
+      - allow-modals
+      - allow-popups
