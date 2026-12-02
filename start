@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-set -euo pipefail
-
 JUPYTER_PREFIX="${CONDA_PREFIX:-/srv/conda/envs/notebook}"
 
 # Jupyter Server configuration
@@ -15,3 +13,6 @@ APP_LAUNCHER_DIR="${DATA_DIR}/jupyter_app_launcher"
 mkdir -p "${APP_LAUNCHER_DIR}"
 cp /home/jovyan/app-launcher.yaml \
    "${APP_LAUNCHER_DIR}/jp_app_launcher.yaml"
+
+# Required: hand over to the session command (e.g. jupyter lab).
+exec "$@"
